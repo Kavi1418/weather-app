@@ -1,0 +1,31 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  background: #1565C0; /* blue fallback matching the app theme */
+}
+
+#root { min-height: 100vh; }
+
+/* Animations */
+@keyframes twinkle   { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes sunPulse  { from { opacity: 0.06; } to { opacity: 0.18; } }
+@keyframes rainDrop  { 0% { transform: translateY(-20px); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(80px); opacity: 0; } }
+@keyframes snowFall  { 0% { transform: translateY(-10px) rotate(0deg); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(60px) rotate(180deg); opacity: 0; } }
+@keyframes lightning { 0%,90%,100% { opacity: 0; } 91%,99% { opacity: 1; } }
+@keyframes fogDrift  { from { transform: translateX(-12px); opacity: 0.25; } to { transform: translateX(12px); opacity: 0.5; } }
+@keyframes bobble    { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes fadeUp    { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin      { to { transform: rotate(360deg); } }
+@keyframes drawerIn  { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes ripple    { from { transform: scale(0.8); opacity: 0.7; } to { transform: scale(1.6); opacity: 0; } }
+
+/* Cloud drift animations — slow horizontal movement */
+@keyframes cloudDrift1 { from { transform: translateX(0px); }   to { transform: translateX(25px); } }
+@keyframes cloudDrift2 { from { transform: translateX(0px); }   to { transform: translateX(-20px); } }
+@keyframes cloudDrift3 { from { transform: translateX(-15px); } to { transform: translateX(18px); } }
+@keyframes moonGlow    { from { opacity: 0.06; transform: scale(1); } to { opacity: 0.14; transform: scale(1.04); } }
+

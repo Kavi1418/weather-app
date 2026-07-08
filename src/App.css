@@ -1,0 +1,640 @@
+/* ═══════════════════════════════════════════════════
+   SkyCast React — Complete App Styles
+   ═══════════════════════════════════════════════════ */
+
+/* ── App Shell ─────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  width: 100%;
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  position: relative;
+  transition: background 1.5s ease;
+  /* NOTE: no overflow-x:hidden here — it breaks position:sticky */
+}
+
+/* Clip horizontal overflow on body level instead */
+body { overflow-x: hidden; }
+
+/* ── Responsive Layout Containers ─────────────── */
+/* Default (mobile): single column stacked */
+.app-body {
+  display: block;
+}
+.body-left, .body-right {
+  display: block;
+  width: 100%;
+}
+
+/* Page container for centering non-today views */
+.page-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ── Background Themes ─────────────────────────── */
+.bg-clear-day      { background: linear-gradient(175deg,#1565C0 0%,#1E88E5 45%,#2196F3 100%); }
+.bg-clear-night    { background: linear-gradient(175deg,#0A1628 0%,#101D30 50%,#162540 100%); }
+.bg-cloudy-day     { background: linear-gradient(175deg,#1565C0 0%,#1976D2 45%,#42A5F5 100%); }
+.bg-cloudy-night   { background: linear-gradient(175deg,#0D1825 0%,#15253A 50%,#1C3050 100%); }
+.bg-overcast       { background: linear-gradient(175deg,#1255A0 0%,#1868B8 50%,#1E78C8 100%); }
+.bg-overcast-night { background: linear-gradient(175deg,#0A1525 0%,#122035 50%,#182A45 100%); }
+.bg-rain           { background: linear-gradient(175deg,#104080 0%,#185098 50%,#1E60B0 100%); }
+.bg-snow           { background: linear-gradient(175deg,#1868B8 0%,#2080D0 50%,#2890E0 100%); }
+.bg-storm          { background: linear-gradient(175deg,#0A1830 0%,#102040 50%,#182850 100%); }
+.bg-fog            { background: linear-gradient(175deg,#1460A8 0%,#1A72BC 50%,#2282CC 100%); }
+
+/* ── Overlay Drawer Backdrop ───────────────────── */
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  backdrop-filter: blur(2px);
+}
+
+/* ── Side Drawer ───────────────────────────────── */
+.drawer {
+  position: fixed;
+  top: 0; left: 0;
+  width: 72%;
+  max-width: 300px;
+  height: 100vh;
+  background: linear-gradient(175deg,#0a1520 0%,#121e2e 100%);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  animation: drawerIn 0.28s ease;
+  box-shadow: 4px 0 30px rgba(0,0,0,0.5);
+}
+
+.drawer-head {
+  padding: 32px 20px 20px;
+  background: rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.drawer-head-icon { font-size: 30px; }
+.drawer-head-city { font-size: 16px; font-weight: 700; }
+.drawer-head-sub  { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+.drawer-nav { padding: 12px 0; flex: 1; }
+.drawer-nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.drawer-nav a:hover { background: rgba(255,255,255,0.07); }
+.drawer-nav a span.nav-icon { font-size: 20px; width: 24px; text-align: center; }
+.drawer-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 4px 20px; }
+
+/* ── Header ────────────────────────────────────── */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  gap: 10px;
+}
+
+.header-btn {
+  background: none; border: none;
+  color: white; cursor: pointer;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.header-btn:hover { background: rgba(255,255,255,0.12); }
+
+.header-location {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-location svg { flex-shrink: 0; }
+
+/* Search bar (shown when search open) */
+.search-overlay {
+  position: sticky;
+  top: 68px;
+  z-index: 99;
+  padding: 8px 14px;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+  animation: fadeUp 0.2s ease;
+}
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 40px;
+  padding: 0 6px 0 16px;
+  position: relative;
+}
+.search-input-wrap input {
+  flex: 1; background: none; border: none; outline: none;
+  color: white; font-family: 'Outfit',sans-serif;
+  font-size: 15px; padding: 10px 0;
+}
+.search-input-wrap input::placeholder { color: rgba(255,255,255,0.5); }
+.search-submit {
+  background: rgba(255,255,255,0.15); border: none;
+  border-radius: 50%; width: 34px; height: 34px;
+  color: white; cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.search-submit:hover { background: rgba(255,255,255,0.25); }
+
+.suggestions-list {
+  position: absolute;
+  top: calc(100% + 6px); left: 0; right: 0;
+  background: #0e1e32;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  list-style: none;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  z-index: 200;
+}
+.suggestions-list li {
+  padding: 12px 18px; cursor: pointer;
+  font-size: 14px; display: flex; flex-direction: column; gap: 2px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.15s;
+}
+.suggestions-list li:last-child { border-bottom: none; }
+.suggestions-list li:hover { background: rgba(255,255,255,0.08); }
+.sug-sub { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+/* ── Tab Bar ───────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.30);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: sticky;
+  top: 68px;   /* height of .app-header */
+  z-index: 99;
+}
+.tab-btn {
+  flex: 1; background: none; border: none; color: rgba(255,255,255,0.55);
+  font-family: 'Outfit',sans-serif; font-size: 13px; font-weight: 600;
+  padding: 13px 4px; cursor: pointer; letter-spacing: 0.5px;
+  border-bottom: 2.5px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  text-transform: uppercase;
+}
+.tab-btn.active { color: white; border-bottom-color: white; }
+
+/* ── Weather Hero ──────────────────────────────── */
+.hero {
+  padding: 18px 18px 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  animation: fadeUp 0.4s ease;
+}
+.hero-left { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.hero-datetime { font-size: 12.5px; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+.hero-temp {
+  font-size: 80px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -4px;
+}
+.hero-feels { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 6px; }
+.hero-daynight { font-size: 13px; color: rgba(255,255,255,0.65); }
+.hero-right {
+  width: 160px; height: 175px;
+  flex-shrink: 0;
+  animation: bobble 4s ease-in-out infinite;
+}
+.weather-illustration-anim { animation: fadeUp 0.6s ease; }
+
+.hero-desc-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 18px 12px;
+}
+.hero-desc { font-size: 18px; font-weight: 600; text-transform: capitalize; }
+.details-link {
+  font-size: 13px; color: rgba(255,255,255,0.65);
+  cursor: pointer; background: none; border: none; color: rgba(255,255,255,0.65);
+  font-family: 'Outfit',sans-serif; transition: color 0.2s;
+}
+.details-link:hover { color: white; }
+
+/* ── Temp Graph Section ────────────────────────── */
+.temp-graph-section {
+  padding: 8px 0 0;
+  overflow: hidden;
+}
+.temp-svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* ── Hourly Strip ──────────────────────────────── */
+.hourly-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 0;
+  padding: 10px 8px 14px;
+  scrollbar-width: none;
+}
+.hourly-strip::-webkit-scrollbar { display: none; }
+
+.hour-col {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+  min-width: 46px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.hour-col--now { background: rgba(255,255,255,0.1); }
+.hour-time { font-size: 11px; color: rgba(255,255,255,0.65); font-weight: 600; }
+
+/* ── Divider ───────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 4px 18px;
+}
+
+/* ── Section ───────────────────────────────────── */
+.section { padding: 18px 18px 12px; animation: fadeUp 0.4s ease; }
+.section-title { font-size: 17px; font-weight: 700; margin-bottom: 16px; }
+
+/* ── Current Details Grid ──────────────────────── */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.detail-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; padding: 16px 8px;
+  background: rgba(255,255,255,0.04);
+  text-align: center;
+}
+.detail-icon { font-size: 26px; opacity: 0.85; }
+.detail-label { font-size: 11px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.4px; }
+.detail-value { font-size: 18px; font-weight: 700; }
+.detail-unit  { font-size: 12px; color: rgba(255,255,255,0.65); }
+
+/* ── Sun & Moon Arc ─────────────────────────────── */
+.sun-arc-wrap {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 0 8px;
+  gap: 8px;
+}
+.sun-arc-svg { flex: 1; overflow: visible; }
+.sun-arc-side {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  min-width: 55px;
+}
+.sun-arc-label { font-size: 11px; color: rgba(255,255,255,0.6); }
+.sun-arc-time  { font-size: 16px; font-weight: 700; }
+.sun-arc-center { text-align: center; }
+.sun-arc-night  { font-size: 13px; font-weight: 600; }
+.sun-arc-dur    { font-size: 11px; color: rgba(255,255,255,0.6); }
+
+/* ── Precipitation Chart ───────────────────────── */
+.precip-grid {
+  overflow-x: auto; scrollbar-width: none;
+  display: flex; gap: 0; padding-bottom: 6px;
+}
+.precip-grid::-webkit-scrollbar { display: none; }
+.precip-col {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-width: 46px; flex-shrink: 0;
+}
+.precip-pct  { font-size: 11px; color: rgba(255,255,255,0.75); font-weight: 600; }
+.precip-drop { font-size: 18px; opacity: 0.8; }
+.precip-mm   { font-size: 11px; color: rgba(255,255,255,0.6); }
+.precip-time { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.precip-total { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 10px; }
+
+/* ── Wind Chart ────────────────────────────────── */
+.wind-grid {
+  overflow-x: auto; scrollbar-width: none;
+  display: flex; gap: 0; padding-bottom: 6px; align-items: flex-end;
+}
+.wind-grid::-webkit-scrollbar { display: none; }
+.wind-col {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  min-width: 46px; flex-shrink: 0;
+}
+.wind-arrow  { font-size: 16px; }
+.wind-dir-lbl{ font-size: 11px; color: rgba(255,255,255,0.7); font-weight: 700; }
+.wind-speed-val{ font-size: 13px; font-weight: 700; }
+.wind-bar-wrap{ width: 28px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.wind-bar {
+  width: 28px; border-radius: 5px 5px 0 0;
+  background: linear-gradient(to top, #1dcd6a, #5af098);
+  min-height: 6px;
+  transition: height 0.4s ease;
+}
+.wind-time { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+/* ── 7-Day Forecast ────────────────────────────── */
+.daily-list { display: flex; flex-direction: column; gap: 2px; }
+.day-row {
+  display: grid;
+  grid-template-columns: 90px 38px 1fr 44px 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.day-row:hover { background: rgba(255,255,255,0.06); }
+.day-row.today { background: rgba(255,255,255,0.08); }
+.day-name { font-size: 14px; font-weight: 600; }
+.day-icon-cell{ font-size: 22px; text-align: center; }
+.day-bar-bg { height: 5px; background: rgba(255,255,255,0.15); border-radius: 3px; }
+.day-bar-fill{ height: 100%; border-radius: 3px; background: linear-gradient(90deg, #64b5f6, #a78bfa); }
+.day-min { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 600; text-align: right; }
+.day-max { font-size: 14px; font-weight: 700; text-align: right; }
+
+/* ── Welcome / Loading / Error ─────────────────── */
+.center-state {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 65vh; gap: 14px; text-align: center;
+  padding: 20px;
+  animation: fadeUp 0.5s ease;
+}
+.state-emoji { font-size: 72px; animation: bobble 3.5s ease-in-out infinite; }
+.state-title { font-size: 26px; font-weight: 800; }
+.state-sub   { font-size: 15px; color: rgba(255,255,255,0.65); max-width: 300px; line-height: 1.5; }
+.state-btn {
+  margin-top: 8px;
+  padding: 13px 28px;
+  background: rgba(255,255,255,0.18);
+  border: 1.5px solid rgba(255,255,255,0.35);
+  border-radius: 40px;
+  color: white; font-family: 'Outfit',sans-serif;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.state-btn:hover { background: rgba(255,255,255,0.28); transform: scale(1.04); }
+
+.spinner {
+  width: 46px; height: 46px;
+  border: 3px solid rgba(255,255,255,0.15);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+/* ── Tomorrow / 14-Days simple view ────────────── */
+.days-list { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+.day-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+  animation: fadeUp 0.35s ease;
+}
+.day-card-icon  { font-size: 32px; }
+.day-card-info  { flex: 1; }
+.day-card-name  { font-size: 15px; font-weight: 700; }
+.day-card-desc  { font-size: 13px; color: rgba(255,255,255,0.65); text-transform: capitalize; }
+.day-card-temps { font-size: 16px; font-weight: 700; }
+.day-card-min   { color: rgba(255,255,255,0.6); font-weight: 500; }
+
+/* ── Scroll spacer ─────────────────────────────── */
+.scroll-spacer { height: 32px; }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ══════════════════════════════════════════════ */
+
+/* ── Tablet (640px) ─────────────────────────── */
+@media (min-width: 640px) {
+  .hero-temp          { font-size: 88px; letter-spacing: -4px; }
+  .hero-right         { width: 175px; height: 190px; }
+  .section            { padding: 20px 22px 14px; }
+  .details-grid       { grid-template-columns: repeat(3, 1fr); }
+  .page-container     { padding: 0 12px; }
+  .center-state       { min-height: 55vh; }
+}
+
+/* ── Desktop (1024px) ───────────────────────── */
+@media (min-width: 1024px) {
+
+  /* Header: full-width with inner max-width */
+  .app-header {
+    padding: 14px 32px;
+  }
+  .tab-bar {
+    padding: 0 20px;
+    position: sticky;
+    top: 68px;
+    z-index: 98;
+    background: rgba(0,0,0,0.18);
+    backdrop-filter: blur(6px);
+  }
+  .tab-btn { max-width: 220px; font-size: 14px; }
+
+  /* Two-column body grid */
+  .app-body {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    max-width: 1320px;
+    margin: 0 auto;
+    min-height: calc(100vh - 121px);
+  }
+
+  /* Left panel: sticky, shows hero + sun arc */
+  .body-left {
+    position: sticky;
+    top: 121px;          /* header (68px) + tabs (53px) */
+    height: calc(100vh - 121px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid rgba(255,255,255,0.09);
+    scrollbar-width: none;
+  }
+  .body-left::-webkit-scrollbar { display: none; }
+
+  /* Right panel: scrollable details */
+  .body-right {
+    overflow-y: auto;
+    height: calc(100vh - 121px);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.18) transparent;
+  }
+  .body-right::-webkit-scrollbar       { width: 5px; }
+  .body-right::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 3px; }
+
+  /* Bigger hero on desktop */
+  .hero               { padding: 32px 28px 14px; }
+  .hero-temp          { font-size: 100px; letter-spacing: -5px; }
+  .hero-right         { width: 200px; height: 215px; }
+  .hero-desc          { font-size: 20px; }
+  .hero-desc-row      { padding: 4px 28px 14px; }
+
+  /* Wider stat grid */
+  .details-grid       { grid-template-columns: repeat(3, 1fr); }
+  .section            { padding: 22px 28px 16px; }
+  .section-title      { font-size: 18px; margin-bottom: 18px; }
+
+  /* Day rows wider */
+  .day-row            { grid-template-columns: 130px 44px 1fr 52px 52px; padding: 14px 16px; }
+  .day-name           { font-size: 15px; }
+  .day-max            { font-size: 15px; }
+
+  /* Page container (tomorrow / 14-days) */
+  .page-container     { max-width: 880px; padding: 0 28px; }
+
+  /* Center states centered nicely */
+  .center-state       { min-height: 70vh; }
+
+  /* Sun arc bigger */
+  .sun-arc-wrap       { padding: 0 16px; }
+
+  /* Temp SVG full width */
+  .temp-graph-section { padding: 12px 0 0; }
+
+  /* Hourly strip wider items */
+  .hour-col           { min-width: 56px; }
+  .wind-col, .precip-col { min-width: 56px; }
+}
+
+/* ── Large Desktop (1400px) ─────────────────── */
+@media (min-width: 1400px) {
+  .app-body           { grid-template-columns: 480px 1fr; max-width: 1500px; }
+  .hero-temp          { font-size: 112px; }
+  .hero-right         { width: 220px; height: 235px; }
+  .section            { padding: 24px 32px 18px; }
+  .hero               { padding: 36px 32px 16px; }
+  .hero-desc-row      { padding: 4px 32px 16px; }
+  .page-container     { max-width: 1000px; }
+}
+
+/* ── Wide background fill ───────────────────── */
+/* Ensures gradient covers full viewport on big screens */
+@media (min-width: 1024px) {
+  html { min-height: 100%; }
+  body { min-height: 100%; }
+}
+
+/* ── 14-Day Forecast styling ───────────────────── */
+.forecast-14day {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 16px;
+  padding: 8px 16px;
+  margin: 16px 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.forecast-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 12px;
+}
+.forecast-row-left {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.forecast-row-date {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+.forecast-row-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: capitalize;
+}
+.forecast-row-mid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.forecast-row-pop {
+  font-size: 13px;
+  font-weight: 700;
+  color: #00E5FF;
+}
+.forecast-row-icon {
+  display: inline-flex;
+}
+.forecast-row-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 70px;
+  justify-content: flex-end;
+}
+.forecast-row-temps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.forecast-row-max {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+.forecast-row-min {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+.forecast-row-chevron {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.35);
+  font-weight: 700;
+}
+.forecast-row-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
